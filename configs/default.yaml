@@ -1,0 +1,40 @@
+model: yolo11n.pt
+confidence: 0.35
+iou: 0.50
+image_size: 640
+device: auto
+classes: [0]
+tracker: bytetrack.yaml
+camera_name: Riverbank Camera 01
+output_dir: runs
+display: true
+save_video: true
+line_thickness: 2
+
+# Normalized polygon points: [x, y] in the camera image.
+zones:
+  near:
+    polygon: [[0.04, 0.30], [0.46, 0.38], [0.98, 0.91], [0.98, 0.99], [0.02, 0.65]]
+    color: [0, 180, 255]
+  danger:
+    polygon: [[0.02, 0.34], [0.42, 0.41], [0.98, 0.94], [0.98, 0.99], [0.02, 0.69]]
+    color: [0, 0, 255]
+
+monitor:
+  classes: [person]
+  anchor: bottom
+  fps: 10.0
+  near_seconds: 3.0
+  danger_seconds: 1.0
+  max_speed_px_s: 46.0
+  loiter_radius_px: 260.0
+  grace_frames: 15
+  blink_hz: 2.0
+  hud_height: 100
+  hud_width: 728
+
+alerts:
+  telegram:
+    enabled: false
+    cooldown_seconds: 20
+    send_photo: true
